@@ -54,20 +54,22 @@ void Unary_operation_handler::Unary_operation_triggered(QPushButton* button,Ui::
        input = QString::number(pow(labelnumber, 2),'g',15);
     }
 
+    // Label        Index       Conversion to radians
+
+    // Rad          0           N/A
+    // Degrees      1           Divide by DEG_PER_RAD
+    // Grad         2           Divide by GRAD_PER_RAD
 
     else if(button->text() == "sin"){
-        if(ui->comboBox->currentIndex()==1){input = QString::number(sin(labelnumber/RAD),'g',15);}
-        else if(ui->comboBox->currentIndex()==2){input = QString::number(cos(labelnumber/GRAD),'g',15);}
-        else input = QString::number(sin(labelnumber),'g',15);
-
+        if(ui->comboBox->currentIndex()==0){input = QString::number(sin(labelnumber),'g',15);}
+        else if(ui->comboBox->currentIndex()==1){input = QString::number(sin(labelnumber/DEG_PER_RAD),'g',15);}
+        else input = QString::number(sin(labelnumber/GRAD_PER_RAD),'g',15);
     }
     else if(button->text() == "cos"){
-        if(ui->comboBox->currentIndex()==1){input = QString::number(cos(labelnumber/RAD),'g',15);}
-        else if(ui->comboBox->currentIndex()==2){input = QString::number(cos(labelnumber/GRAD),'g',15);}
-        else input = QString::number(cos(labelnumber),'g',15);
+        if(ui->comboBox->currentIndex()==0){input = QString::number(cos(labelnumber),'g',15);}
+        else if(ui->comboBox->currentIndex()==1){input = QString::number(cos(labelnumber/DEG_PER_RAD),'g',15);}
+        else input = QString::number(cos(labelnumber/GRAD_PER_RAD),'g',15);
     }
-
-
 
 
     symbol=button->text();
