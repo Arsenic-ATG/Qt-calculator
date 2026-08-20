@@ -1,9 +1,9 @@
 #ifndef UNARY_OPERATION_HANDLER_H
 #define UNARY_OPERATION_HANDLER_H
 #define FACTORIAL_INFINITY 15000
-#define RAD 57.2957795
-#define PI 3.14159265358979323
-#define GRAD 63.661977237
+#define PI 3.14159265358979323;
+#define DEG_PER_RAD 180.0 / PI; // degrees per radian
+#define GRAD_PER_RAD 200.0 / PI; // gradians per radian
 #include<QString>
 #include "ui_mainwindow.h"
 class Unary_operation_handler
